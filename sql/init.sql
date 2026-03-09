@@ -1,0 +1,40 @@
+CREATE TABLE T_PEOPLE(
+    ID SERIAL PRIMARY KEY,
+    FULL_NAME VARCHAR(90) NOT NULL CHECK (FULL_NAME ~ '^[A-Za-zА-Яа-я\s-]+$'),
+    PIN VARCHAR(10) NULL CHECK (PIN ~ '^[0-9]{10}$' OR PIN IS NULL)
+);
+
+CREATE TABLE T_MAILS(
+    ID SERIAL PRIMARY KEY,
+    T_PEOPLE_ID INTEGER NOT NULL REFERENCES T_PEOPLE(ID) ON DELETE CASCADE,
+    EMAIL_TYPE VARCHAR(5) NOT NULL,
+    EMAIL VARCHAR(40) NULL CHECK (EMAIL ~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' OR EMAIL IS NULL)
+);
+
+CREATE TABLE T_ADDRESSES(
+    ID SERIAL PRIMARY KEY,
+    T_PEOPLE_ID INTEGER NOT NULL REFERENCES T_PEOPLE(ID) ON DELETE CASCADE,
+    ADDR_TYPE VARCHAR(5) NULL,
+    ADDR_INFO VARCHAR(300) NULL
+);
+
+INSERT INTO T_PEOPLE (FULL_NAME, PIN) VALUES
+('Peter Smith', '0123456789'),
+('Мария Петрова', NULL),
+('Marie Brown', '0123456789'),
+('Иван Иванов', '0923456789'),
+('Anne-Marie Pearson', '1111111111');
+
+INSERT INTO T_MAILS (T_PEOPLE_ID,EMAIL_TYPE,EMAIL) VALUES
+(1, 'WORK','peter.smith@company.com'),
+(2, 'PERSO','maria@dir.bg'),
+(3, 'WORK',NULL),
+(4, 'PERSO','ivan.ivanov@gmail.com'),
+(5, 'WORK','anna@domain.com');
+
+INSERT INTO T_ADDRESSES (T_PEOPLE_ID,ADDR_TYPE,ADDR_INFO) VALUES
+(1, 'HOME','144 Street St, Sofia'),
+(2, 'WORK','Bul. Totleben 13, Sofia'),
+(3, 'HOME','22 Pine Street, Plovdiv'),
+(4, 'WORK','Office 22, Varna'),
+(5, 'WORK','98 Flower Rd, Pernik');

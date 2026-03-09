@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: people-mail-address
+  datasource:
+    url: jdbc:postgresql://localhost:5432/database
+    username: user
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
