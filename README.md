@@ -13,7 +13,7 @@ Web service for managing people (full name, PIN, emails, addresses). Single serv
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/hlnetdev/people-mail-address-rest
    cd people-mail-address
    ```
 
